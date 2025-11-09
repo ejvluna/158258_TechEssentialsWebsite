@@ -1,0 +1,129 @@
+﻿
+@model IEnumerable<A2Website.Models.Tutorial>
+
+@{
+    ViewData["Title"] = "Tech Tutorials: Step-by-Step Guides";
+    var categories = Model.Select(t => t.Category).Distinct().ToList();
+
+}
+
+<div class="container mt-4">
+    <!-- Jumbotron section for the page header -->
+    <div class="jumbotron text-center bg-primary text-white rounded-lg shadow-lg p-5 mb-5">
+        <h1 class="display-4"><i class="fas fa-chalkboard-teacher me-3"></i>Tutorials</h1>
+        <p class="lead">Step-by-Step Guides to Enhance Your Tech Skills</p>
+    </div>
+    <!-- Card for the category filter -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <!-- Label for the category filter dropdown -->
+                    <label for="categoryFilter" class="form-label">Filter by Category:</label>
+                    <!-- Dropdown to filter tutorials by category -->
+                    <select id="categoryFilter" class="form-select">
+                        <option value="all">All Categories</option>
+                        @foreach (var category in categories)
+                        {
+                            <!-- Populate dropdown with distinct categories -->
+                            <option value="@category">@category</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container for tutorial cards -->
+    <div id="tutorialCards" class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+        <!-- Loop through each tutorial item in the model -->
+        @foreach (var item in Model)
+        {
+            <!-- Column for each tutorial card, with a data attribute for category filtering -->
+            <div class="col tutorial-card" data-category="@item.Category">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-img-top">
+                        <!-- Check if the tutorial has a video URL -->
+                        @if (!string.IsNullOrEmpty(item.VideoUrl))
+                        {
+                            <!-- Link to the video with a thumbnail image -->
+                            <a href="@item.VideoUrl" target="_blank">
+                                <img src="@GetYouTubeThumbnail(item.VideoUrl)" alt="@item.Title" class="img-fluid">
+                            </a>
+                        }
+                        else
+                        {
+                            <!-- Default thumbnail image if no video is available -->
+                            <img src="/images/default-thumbnail.jpg" alt="No video available" class="img-fluid">
+                        }
+                    </div>
+                    <div class="card-body">
+                        <!-- Display the tutorial title -->
+                        <h5 class="card-title">@item.Title</h5>
+                        <!-- Display the tutorial description -->
+                        <p class="card-text">@item.Description</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <small class="text-muted">
+                            <!-- Display the tutorial category -->
+                            <i class="fas fa-tag me-2"></i>
+                            <span class="category-text">@item.Category</span>
+                        </small>
+                        <div class="mt-2">
+                            <!-- Edit button for the tutorial -->
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-edit me-1"></i>Edit
+                            </a>
+                            <!-- Details button for the tutorial -->
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-info-circle me-1"></i>Details
+                            </a>
+                            <!-- Delete button for the tutorial -->
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash-alt me-1"></i>Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Button to create a new tutorial -->
+    <div class="text-center mb-4">
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus me-2"></i>Create New Tutorial
+        </a>
+    </div>
+</div>
+
+
+<!-- Load thumbnails for all tutorials on the server side to improve page load speed and SEO results -->
+@functions {
+    // Function to get the YouTube thumbnail URL from a video URL
+    string GetYouTubeThumbnail(string videoUrl)
+    {
+        // Extract video ID from YouTube URL
+        var videoId = "";
+        // Check if the URL is a standard YouTube link
+        if (videoUrl.Contains("youtube.com"))
+        {
+            // Extract the video ID from the query parameter 'v'
+            videoId = videoUrl.Split("v=").Last().Split("&").First();
+        }
+        // Check if the URL is a shortened YouTube link
+        else if (videoUrl.Contains("youtu.be"))
+        {
+            // Extract the video ID from the path
+            videoId = videoUrl.Split("/").Last();
+        }
+
+        // Return the URL for the YouTube thumbnail image
+        return $"https://img.youtube.com/vi/{videoId}/0.jpg";
+    }
+}
+
+@section Scripts {
+    <!-- Include the JavaScript file for this view -->
+    <script src="~/js/tutorials.js"></script>
+}

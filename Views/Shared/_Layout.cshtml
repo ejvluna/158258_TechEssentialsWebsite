@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- === 1. Specify SEO and accessibility meta tags === -->    
+
+    <!-- Set the character encoding for the document (Unicode) -->
+    <meta charset="utf-8" />
+    <!-- Set the viewport to ensure proper scaling on different devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Set the <title> tag to use a dynamic title from ViewData, followed by the site name.-->
+    <title>@ViewData["Title"] - Tech Essentials Hub </title>
+    <!-- Include meta description and keywords for SEO, and a robots meta tag to ensure search engines index and follow your pages -->
+    <meta name="description" content="Tech Essentials Hub: Bridging the digital divide with accessible learning resources for non-technical individuals. Explore digital literacy, cybersecurity, and practical tech skills for everyday life." />
+    <meta name="keywords" content="digital literacy, cybersecurity, data privacy, online safety, technology education, digital skills, tech essentials, online learning, digital divide" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- === 2. Specify resources for the page === -->
+
+    <!-- Include Bootstrap CSS for responsive design and styling -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Include Font Awesome for iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Include site-specific CSS  -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+    <!-- === 3. Specify layout for the page === -->
+
+<!-- Apply flexbox layout to the body to ensure it stretches to fill the viewport height -->
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <!-- Brand name linking to the Home page -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Tech Essentials Hub</a>
+                <!-- Button for toggling the navigation menu on smaller screens -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <!-- Navigation link to the Home page -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <!-- Navigation link to the Tech 101 page -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="TechBasics" asp-action="Index">Tech 101</a>
+                        </li>
+                        <!-- Navigation link to the Tutorials page -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Tutorials" asp-action="Index">Tutorials</a>
+                        </li>
+                        <!-- Navigation link to the Glossary page -->
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="GlossaryItems" asp-action="Index">Glossary</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content area that grows to fill available space -->
+    <main class="flex-grow-1">
+        <div class="container">
+            <!-- Render the main content of the page --> 
+            @RenderBody()
+        </div>
+    </main>
+
+    <!-- Footer section that sticks to the bottom of the page -->
+    <footer class="footer mt-auto py-3 bg-light">
+        <!-- Update the copyright year dynamically and include site specific information -->
+        <div>
+            &copy; @DateTime.Now.Year - Tech Essentials Hub, Author: Esdras Luna
+        </div>
+        <!-- Include links to validate the HTML and CSS of a page --> 
+        <div class="validator-links">
+            <!-- Link to the W3C HTML validator for checking HTML validity -->
+            <a href="https://validator.w3.org/#validate_by_input" target="_blank">Validate HTML</a>
+            <!-- Link to the W3C CSS validator for checking CSS validity -->
+            <a href="https://jigsaw.w3.org/css-validator/#validate_by_input" target="_blank">Validate CSS</a>
+        </div>
+    </footer>
+
+    <!-- === 4. Specify external resources for JavaScript === -->
+
+    <!-- Include Jquery for for DOM manipulation and event handling -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!-- Include Popper.js for Bootstrap tooltips and popovers -->
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <!-- Include Bootstrap JavaScript bundle for responsive design and interactivity. -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Include site-specific JavaScript  -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- Render additional scripts defined in specific views, if any -->
+    @await RenderSectionAsync("Scripts", required: false) 
+</body>
+</html>

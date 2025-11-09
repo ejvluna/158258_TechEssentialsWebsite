@@ -1,0 +1,94 @@
+﻿@model IEnumerable<A2Website.Models.TechBasics>
+
+@{
+    ViewData["Title"] = "Tech Basics: Fundamental Concepts";
+}
+<!-- Container for the main content with margin-top -->
+<div class="container mt-4">
+    <!-- Jumbotron for the page header with a primary background and white text -->
+    <div class="jumbotron text-center bg-primary text-white rounded-lg shadow-lg p-5 mb-5">
+        <h1 class="display-4"><i class="fas fa-microchip me-3"></i>Tech Topics</h1>
+        <p class="lead">Fundamental Concepts for the Digital Age</p>
+    </div>
+    <!-- Search container with an input field and a search button -->
+    <div class="search-container mb-3">
+        <input type="text" id="searchInput" class="form-control d-inline-block w-auto" placeholder="Search topics...">
+        <button onclick="searchTopics()" class="btn btn-primary">
+            <i class="fas fa-search me-2"></i>Search
+        </button>
+    </div>
+    <!-- Row container for the topic cards with responsive columns -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <!-- Column for each topic card -->
+            <div class="col">
+                <!-- Card for displaying topic information -->
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <!-- Card image wrapper for topics with images -->
+                        <div class="card-img-wrapper">
+                            <img src="@item.ImagePath" alt="@item.Topic" class="card-img-top">
+                        </div>
+                    }
+                    <!-- Card body containing the topic title and description -->
+                    <div class="card-body">
+                        <h5 class="card-title text-center">@item.Topic</h5>
+                        <p class="card-text">@item.Description</p>
+                        <!-- Button to trigger modal for more information -->
+                        <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-@item.Id">
+                            <i class="fas fa-book-open me-2"></i>Learn More
+                        </a>
+                    </div>
+                    <!-- Card footer with edit and delete buttons -->
+                    <div class="card-footer bg-white">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-secondary">
+                            <i class="fas fa-edit me-1"></i>Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">
+                            <i class="fas fa-trash-alt me-1"></i>Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal for displaying detailed information about the topic -->
+            <div class="modal fade" id="modal-@item.Id" tabindex="-1" aria-labelledby="modalLabel-@item.Id" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <!-- Modal header with the topic title and close button -->
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title" id="modalLabel-@item.Id">@item.Topic</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <!-- Modal body containing the topic content and optional image -->
+                        <div class="modal-body">
+                            @if (!string.IsNullOrEmpty(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" class="img-fluid mb-3 modal-image" alt="@item.Topic">
+                            }
+                            @Html.Raw(item.Content)
+                        </div>
+                        <!-- Modal footer with a close button -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Button to create a new topic, centered with margin-top and margin-bottom -->
+    <p class="mb-4 mt-4 text-center">
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus me-2"></i>Create New Topic
+        </a>
+    </p>
+</div>
+
+<!-- Section for including additional scripts -->
+@section Scripts {
+    <script src="~/js/techBasics.js"></script>
+}

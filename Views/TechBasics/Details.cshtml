@@ -1,0 +1,75 @@
+﻿<!-- This file defines how the Tech Topics 'Details' page is displayed. In this case it will use bootstrap framework. It will display the topic, description, and content of the topic. It will also display a list of subtopics for the topic, if they exist. -->
+
+@model A2Website.Models.TechBasics
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>TechBasics</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Topic)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Topic)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Content)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Content)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ImagePath)
+        </dt>
+        <dd class="col-sm-10">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="Image" class="img-fluid" />
+            }
+            else
+            {
+                <p>No image available</p>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <h4>SubTopics</h4>
+    <hr />
+    @if (Model.SubTopics != null && Model.SubTopics.Any())
+    {
+        <ul>
+            @foreach (var subTopic in Model.SubTopics)
+            {
+                <li>
+                    <h5>@subTopic.Title</h5>
+                    <div>
+                        @Html.Raw(subTopic.Content)
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No subtopics available.</p>
+    }
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

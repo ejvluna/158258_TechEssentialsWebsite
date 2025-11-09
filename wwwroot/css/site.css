@@ -1,0 +1,147 @@
+﻿
+/* Adjust the base font size to 16px for viewports that are at least 768px wide to improve readability on larger screens */
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Add a custom focus outline for buttons, form controls, and links to improve accessibility and visual feedback */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+
+/* HTML Specifications */
+html {
+  font-size: 14px;
+  height: 100%;
+}
+
+/* New CSS for Body specifications */
+body {
+    display: flex; 
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+
+/* New CSS for Container and main content */
+main {
+    flex: 1 0 auto; 
+}
+
+/* Footer */
+footer {
+    flex-shrink: 0; 
+    padding-top: 20px; 
+}
+
+
+/* New CSS for Validation links */
+.validator-links {
+    text-align: center;
+    padding: 10px; 
+    font-size: 0.8em;
+}
+
+    .validator-links a {
+        color: darkblue; 
+        text-decoration: none; 
+    }
+
+        .validator-links a:hover { 
+            text-decoration: underline; 
+        }
+
+/* Container for card images with a fixed height and hidden overflow to maintain aspect ratio */
+.card-img-container {
+    height: 100px; 
+    overflow: hidden; 
+}
+
+/* Ensure card images fill the container and maintain aspect ratio using object-fit */
+.card-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Wrapper for card images with relative positioning and padding to maintain aspect ratio */
+.card-img-wrapper {
+    position: relative;
+    padding-top: 20%; 
+    width: 20%; 
+    margin: 0 auto; 
+    overflow: hidden;
+}
+
+/* Ensure card images fill the wrapper and maintain aspect ratio using absolute positioning */
+.card-img-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Optional: Add padding to the card itself for consistent spacing */
+.card {
+    padding-top: 1rem;
+    margin-bottom: 1rem; 
+}
+
+/* Card container with flexbox layout and column direction */
+.card {
+    display: flex;
+    flex-direction: column;
+    height: auto; 
+}
+
+/* Card body with flexbox layout and column direction, allowing it to grow */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+}
+
+/* Card text area that grows to fill available space */
+.card-text {
+    flex-grow: 1; 
+}
+
+/* Card footer that sticks to the bottom of the card */
+.card-footer {
+    margin-top: auto;
+}
+
+/* Button inside the card that aligns to the start and has top margin */
+.btn-learn-more {
+    align-self: flex-start; 
+    margin-top: auto; 
+}
+
+/* Hide modal image inside the modal body */
+.modal-body .modal-image {
+    display: none;
+}
+
+/* Other new CSS  */
+
+/* Make the textarea auto-grow (set a JavaScript event listener to update the height) */
+.auto-grow {
+    min-height: 50px; 
+    overflow: hidden; 
+    resize: none; 
+}
+
+/* Display a symbol to indicate sorting direction */
+th.sorting-asc::after {
+    content: " ▲";
+}
+
+th.sorting-desc::after {
+    content: " ▼";
+}
+

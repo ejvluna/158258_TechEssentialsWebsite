@@ -1,0 +1,301 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<!-- Main content area of the home page -->
+<main role="main">
+    <!-- Container for the main content with top margin -->
+    <div class="container mt-4">
+        <!-- Jumbotron section for the welcome message -->
+        <div class="jumbotron text-center bg-primary text-white rounded-lg shadow-lg p-5">
+            <!-- Main heading with an icon -->
+            <h1 class="display-4"><i class="fas fa-laptop-code me-3"></i>Welcome to Tech Essentials Hub!</h1>
+            <!-- Subheading with a brief description -->
+            <p class="lead">Bridging the digital divide with accessible learning resources.</p>
+            <hr class="my-4 bg-white">
+            <!-- Call-to-action button with an arrow icon -->
+            <p class="mb-4">Explore our resources to enhance your digital literacy and navigate the online world safely.</p>
+            <!-- <a class="btn btn-light btn-lg" href="#" role="button">Get Started <i class="fas fa-arrow-right ms-2"></i></a>-->
+            <a asp-area="" asp-controller="TechBasics" asp-action="Index" class="btn btn-light btn-lg" role="button">
+                Get Started <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+        <!-- Parent div with a row class to contain the feature cards -->
+        <div class="row mt-5">
+            <!-- Column for the first feature card -->
+            <div class="col-lg-4 mb-4">
+                <!-- Card component with shadow effect -->
+                <div class="card h-100 shadow-sm">
+                    <!-- Card body with icon, title, and description -->
+                    <div class="card-body text-center">
+                        <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                        <h2 class="card-title">Our Purpose</h2>
+                        <p class="card-text">We aim to empower individuals with the knowledge and skills necessary to thrive in an increasingly digital world.</p>
+                    </div>
+                    <!-- Card footer with a button to learn more. Button click triggers a modal (pop-up window) to view more information -->
+                    <div class="card-footer bg-white border-0 text-center">
+                        <a class="btn btn-outline-primary" href="javascript:void(0);" role="button" data-bs-toggle="modal" data-bs-target="#purposeModal">
+                            Learn More <i class="fas fa-chevron-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Column for the second feature card -->
+            <div class="col-lg-4 mb-4">
+                <!-- Card component with shadow effect -->
+                <div class="card h-100 shadow-sm">
+                    <!-- Card body with icon, title, and description -->
+                    <div class="card-body text-center">
+                        <i class="fas fa-envelope fa-3x text-success mb-3"></i>
+                        <h2 class="card-title">Contact Us</h2>
+                        <p class="card-text">If you have any questions or need assistance, feel free to reach out!</p>
+                    </div>
+                    <!-- Card footer with a button to get in touch. Button click triggers a modal (pop-up window) to view contact information -->
+                    <div class="card-footer bg-white border-0 text-center">
+                        <a class="btn btn-outline-success" href="javascript:void(0);" role="button" data-bs-toggle="modal" data-bs-target="#contactModal">
+                            Get in Touch! <i class="fas fa-paper-plane ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Column for the third feature card -->
+            <div class="col-lg-4 mb-4">
+                    <!-- Card component with shadow effect -->
+                <div class="card h-100 shadow-sm">
+                    <!-- Card body with icon, title, and description -->
+                    <div class="card-body text-center">
+                        <i class="fas fa-question-circle fa-3x text-info mb-3"></i>
+                        <h2 class="card-title">FAQ</h2>
+                        <p class="card-text">Learn about the importance of digital literacy and how to improve your digital skills.</p>
+                    </div>
+                    <!-- Card footer with a button to read FAQs. Button click triggers a modal (pop-up window) to view frequently asked questions -->
+                    <div class="card-footer bg-white border-0 text-center">
+                        <a class="btn btn-outline-info" href="javascript:void(0);" role="button" data-bs-toggle="modal" data-bs-target="#faqModal">
+                            Read FAQs <i class="fas fa-book-open ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add a horizontal divider -->
+        <hr class="featurette-divider">
+
+        <!-- Bootstrap Modal for Our Purpose details -->
+        <div class="modal fade" id="purposeModal" tabindex="-1" aria-labelledby="purposeModalLabel" aria-hidden="true">
+            <!-- Modal dialog with scrollable content and large size -->
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <!-- Modal content -->
+                <div class="modal-content">
+                    <!-- Modal header with title and close button -->
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="purposeModalLabel">
+                            <i class="fas fa-bullseye me-2"></i>Our Purpose
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- Modal body containing the main content -->
+                    <div class="modal-body">
+                        <!-- Row to contain the cards -->
+                        <div class="row">
+                            <!-- Column for the first card -->
+                            <div class="col-md-4 mb-4">
+                                <!-- Card with primary border -->
+                                <div class="card h-100 border-primary">
+                                    <!-- Card body with icon, title, and description -->
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                                        <h4 class="card-title">Our Mission</h4>
+                                        <p class="card-text">Provide an accessible platform with engaging resources tailored for non-technical individuals to enhance their digital literacy.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column for the second card -->
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 border-success">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-lightbulb fa-3x text-success mb-3"></i>
+                                        <h4 class="card-title">Our Approach</h4>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check-circle text-success me-2"></i>Clear, jargon-free explanations</li>
+                                            <li><i class="fas fa-check-circle text-success me-2"></i>Focus on real-world scenarios</li>
+                                            <li><i class="fas fa-check-circle text-success me-2"></i>Reduce tech knowledge gap</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column for the third card -->
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 border-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-users fa-3x text-info mb-3"></i>
+                                        <h4 class="card-title">Our Impact</h4>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-star text-info me-2"></i>Informed decision-making</li>
+                                            <li><i class="fas fa-shield-alt text-info me-2"></i>Enhanced security awareness</li>
+                                            <li><i class="fas fa-laptop text-info me-2"></i>Confident tech interaction</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Additional content section -->
+                        <div class="mt-4">
+                            <h4 class="text-primary"><i class="fas fa-chart-line me-2"></i>Our Goals</h4>
+                            <p>At Tech Essentials Hub, we strive to:</p>
+                            <ul>
+                                <li>Bridge the digital divide in our increasingly connected world</li>
+                                <li>Empower individuals to navigate the digital landscape with confidence</li>
+                                <li>Promote safe and responsible use of technology in everyday life</li>
+                                <li>Foster a community of lifelong learners in the digital age</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Modal footer with close button and link to Tech Basics page -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a asp-area="" asp-controller="TechBasics" asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-book-reader me-2"></i>Explore Our Resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap Modal for Contact Us details -->
+        <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="contactModalLabel">
+                            <i class="fas fa-envelope me-2"></i>Contact Us
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <h4 class="text-primary"><i class="fas fa-map-marker-alt me-2"></i>Address</h4>
+                                    <p class="lead">123 Tech Street<br>Tech City, TC 12345</p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-primary"><i class="fas fa-phone me-2"></i>Phone</h4>
+                                    <p class="lead">(123) 456-7890</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <h4 class="text-primary"><i class="fas fa-envelope me-2"></i>Email</h4>
+                                    <p class="lead">
+                                        <a href="mailto:admin@techessentialshub.com" class="text-decoration-none">
+                                            admin@techessentialshub.com
+                                        </a>
+                                    </p>
+                                </div>
+                                <div class="mb-4">
+                                    <h4 class="text-primary"><i class="fas fa-clock me-2"></i>Business Hours</h4>
+                                    <p class="lead">Monday - Friday: 9AM - 5PM<br>Saturday - Sunday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h4 class="text-primary"><i class="fas fa-comments me-2"></i>Get in Touch</h4>
+                            <p>We're here to help! If you have any questions or need assistance, don't hesitate to reach out. Our team of experts is ready to provide you with the support you need to enhance your digital literacy journey.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <a href="mailto:admin@techessentialshub.com" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-2"></i>Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap Modal for FAQ details -->
+        <div class="modal fade" id="faqModal" tabindex="-1" aria-labelledby="faqModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="faqModalLabel">
+                            <i class="fas fa-question-circle me-2"></i>FAQ: Importance of Digital Literacy
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        <i class="fas fa-shield-alt me-2 text-primary"></i>Why is digital literacy important?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>Digital literacy is crucial in our increasingly connected world for several reasons:</p>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Personal safety in online environments</li>
+                                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Effective participation in modern society</li>
+                                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Protection against cybersecurity threats and financial scams</li>
+                                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Safeguarding personal data privacy</li>
+                                            <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Managing children's online access and experiences</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <i class="fas fa-graduation-cap me-2 text-primary"></i>How can I improve my digital skills?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>We offer various ways to enhance your digital literacy:</p>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item"><i class="fas fa-laptop-code text-info me-2"></i>Engage with our tutorials designed specifically for non-technical individuals</li>
+                                            <li class="list-group-item"><i class="fas fa-book-open text-info me-2"></i>Explore our resources covering a wide range of everyday technology topics</li>
+                                            <li class="list-group-item"><i class="fas fa-hands-helping text-info me-2"></i>Practice applying learned concepts in real-world scenarios</li>
+                                            <li class="list-group-item"><i class="fas fa-rss text-info me-2"></i>Stay updated with our latest content on emerging technologies</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <i class="fas fa-list me-2 text-primary"></i>What topics do you cover?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <p>Our content spans a wide range of relevant topics, including:</p>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item"><i class="fas fa-lock text-warning me-2"></i>Cybersecurity basics and best practices</li>
+                                            <li class="list-group-item"><i class="fas fa-user-secret text-warning me-2"></i>Data privacy and protection strategies</li>
+                                            <li class="list-group-item"><i class="fas fa-shield-alt text-warning me-2"></i>Online safety for adults and children</li>
+                                            <li class="list-group-item"><i class="fas fa-mobile-alt text-warning me-2"></i>Common digital services and devices</li>
+                                            <li class="list-group-item"><i class="fas fa-briefcase text-warning me-2"></i>Technology in the workplace</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <!-- Link to Tech 101 page -->
+                        <a asp-area="" asp-controller="TechBasics" asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-book-reader me-2"></i>Explore Our Resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+                      
+
+        <!-- Additional sections can be added here if needed -->
+    </div>
+</main>
+
